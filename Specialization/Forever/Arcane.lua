@@ -6,6 +6,7 @@ if not MaxDps then return end
 local Arcane = {}
 
 function Mage:Arcane()
+    if not MaxDps.IsSpellOnCooldown(2139, true) then MaxDps:GlowInteruptMidnight(2139) end --  Counterspell
     if MaxDps:SmartAoe() <= 1 then
         if (MaxDps.Power("mana") < 15 or MaxDps.Starved()) and not MaxDps.IsSpellOnCooldown(12051, true) then return 12051 end --  Evocation
         if ((MaxDps.Stacks("player", 400573, "HELPFUL") >= 2)) and not MaxDps.IsSpellOnCooldown(2136, true) then return 2136 end --  Fire Blast

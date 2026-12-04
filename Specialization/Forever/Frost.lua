@@ -6,6 +6,7 @@ if not MaxDps then return end
 local Frost = {}
 
 function Mage:Frost()
+    if not MaxDps.IsSpellOnCooldown(2139, true) then MaxDps:GlowInteruptMidnight(2139) end --  Counterspell
     if MaxDps:SmartAoe() <= 1 then
         if (MaxDps.Power("mana") < 20 or MaxDps.Starved()) and not MaxDps.IsSpellOnCooldown(12051, true) then return 12051 end --  Evocation
         if (MaxDps.IsTrackedAuraActive(400669)) and not MaxDps.IsSpellOnCooldown(1312002, true) then return 1312002 end --  Ice Lance

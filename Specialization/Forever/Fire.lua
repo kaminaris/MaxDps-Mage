@@ -6,6 +6,7 @@ if not MaxDps then return end
 local Fire = {}
 
 function Mage:Fire()
+    if not MaxDps.IsSpellOnCooldown(2139, true) then MaxDps:GlowInteruptMidnight(2139) end --  Counterspell
     if MaxDps:SmartAoe() <= 1 then
         if ((MaxDps.Stacks("player", 22959, "HELPFUL") >= 5)) and not MaxDps.IsSpellOnCooldown(11129, true) then return 11129 end --  Combustion
         if (MaxDps.Power("mana") < 20 or MaxDps.Starved()) and not MaxDps.IsSpellOnCooldown(12051, true) then return 12051 end --  Evocation
